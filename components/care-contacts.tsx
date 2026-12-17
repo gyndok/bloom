@@ -23,24 +23,20 @@ const pediatricians = [
     phone: '281-332-3503',
   },
 ];
+const texasMfm = {
+  note: 'Texas Maternal Fetal Medicine',
+  address: '1408 W NASA Pkwy, Suite A, Webster, TX 77598',
+  phone: '281-672-1505',
+  website: 'https://texasmaternalfetalmed.com/',
+};
 const specialists = [
+  { name: 'Amanda Wang, MD', ...texasMfm },
+  { name: 'Martina T. Ayad, MD, FACOG', ...texasMfm },
   {
-    name: 'Dr. Nima Goharkhay',
+    name: 'Nima Goharkhay, MD, PhD, FACOG',
     note: 'Pregnancy Specialty Center of Texas',
     address: '1411 Atlantis Dr, Suite A, Webster, TX 77598',
     phone: '281-707-0939',
-  },
-  {
-    name: 'Dr. Martina T. Ayad',
-    note: 'Texas Maternal Fetal Medicine',
-    address: '1408 W NASA Parkway, Suite A, Webster, TX 77598',
-    phone: '281-672-1505',
-  },
-  {
-    name: 'Dr. Thomas F. Rowe',
-    note: 'Maternal Fetal Medicine Associates of South Texas',
-    address: '830 Gemini St, Suite B, Houston, TX 77058',
-    phone: '346-636-7693',
   },
 ];
 const hospitalAddress = '500 Medical Center Blvd, Webster, TX 77598';
@@ -73,7 +69,7 @@ export default function CareContacts({
 }) {
   const es = spanish;
   const t = (en: string, sp: string) => (es ? sp : en);
-  const directory = (people: typeof pediatricians) => (
+  const directory = (people: typeof pediatricians | typeof specialists) => (
     <div className="contacts-grid">
       {people.map((person) => (
         <article className="contact-person" key={person.name}>
@@ -83,6 +79,11 @@ export default function CareContacts({
           <div className="contact-actions">
             <Call phone={person.phone} />
             <Directions address={person.address} es={es} />
+            {'website' in person && person.website && (
+              <a href={person.website} target="_blank" rel="noopener noreferrer">
+                {t('Practice website ↗', 'Sitio web del consultorio ↗')}
+              </a>
+            )}
           </div>
         </article>
       ))}
